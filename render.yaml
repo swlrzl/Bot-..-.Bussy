@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: owner-control-discord-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node dist/deploy-commands.js && node dist/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: DEFAULT_WELCOME_MESSAGE
+        sync: false
